@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+    /* Brand — warm saffron orange */
+    --color-brand-50:  #fff8ed;
+    --color-brand-100: #ffeccf;
+    --color-brand-200: #fed4a1;
+    --color-brand-300: #fdb666;
+    --color-brand-400: #fb9236;
+    --color-brand-500: #f57a18;
+    --color-brand-600: #e65d0d;
+    --color-brand-700: #c2410c;
+    --color-brand-800: #9a2f0a;
+    --color-brand-900: #7c2509;
+
+    /* Ink — warm espresso dark */
+    --color-ink-50:  #faf7f4;
+    --color-ink-100: #f3ede6;
+    --color-ink-200: #e6d9cc;
+    --color-ink-300: #d0baa8;
+    --color-ink-400: #b09278;
+    --color-ink-500: #8c6e55;
+    --color-ink-600: #6d5040;
+    --color-ink-700: #4f3829;
+    --color-ink-800: #2e1e12;
+    --color-ink-900: #180d07;
+
+    /* Cream */
+    --color-cream-50:  #fdfaf5;
+    --color-cream-100: #faf4e8;
+    --color-cream-200: #f3e4cc;
+    --color-cream-300: #e8d0aa;
+
+    /* Olive */
+    --color-olive-50:  #f4f7f0;
+    --color-olive-100: #e4edda;
+    --color-olive-200: #c6d9b2;
+    --color-olive-500: #6b8c4a;
+    --color-olive-600: #4d6a33;
+    --color-olive-700: #3a5025;
+    --color-olive-800: #283817;
+    --color-olive-900: #182210;
+
+    /* Gold */
+    --color-gold-300: #fcd34d;
+    --color-gold-400: #fbbf24;
+    --color-gold-500: #f59e0b;
+    --color-gold-600: #d97706;
+
+    /* Radii */
+    --radius-card: 1rem;
+    --radius-pill: 999px;
+    --radius-btn:  0.875rem;
+
+    /* Shadows — warm brown-tinted */
+    --shadow-xs:   0 1px 2px rgba(44, 20, 8, 0.06);
+    --shadow-sm:   0 1px 3px rgba(44, 20, 8, 0.07), 0 4px 12px rgba(44, 20, 8, 0.06);
+    --shadow-md:   0 1px 3px rgba(44, 20, 8, 0.07), 0 8px 24px rgba(44, 20, 8, 0.10);
+    --shadow-lg:   0 2px 6px rgba(44, 20, 8, 0.08), 0 16px 40px rgba(44, 20, 8, 0.14);
+    --shadow-xl:   0 4px 12px rgba(44, 20, 8, 0.10), 0 24px 60px rgba(44, 20, 8, 0.18);
+    --shadow-glow: 0 0 0 3px rgba(230, 93, 13, 0.18), 0 8px 24px rgba(230, 93, 13, 0.22);
+
+    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+
+html, body, #root { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink-800);
+    background: #faf7f2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+img { display: block; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(44,20,8,0.18); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Animations ---------- */
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+.ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 32s linear infinite;
+    will-change: transform;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s ease both; }
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: .5; transform: scale(.85); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ---------- Utilities ---------- */
+.line-clamp-1 {
+    display: -webkit-box; -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical; overflow: hidden;
+}
+.line-clamp-2 {
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+}
+.line-clamp-3 {
+    display: -webkit-box; -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Hide scrollbar visually but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

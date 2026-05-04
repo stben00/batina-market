@@ -1,0 +1,23 @@
+venv
+.idea
+.DS_Store
+
+!.pre-commit-config.yaml
+!.gitignore
+!.flake8
+
+.env
+*.pyc
+
+onlinestore_backend/media
+onlinestore_backend/static
+**/__pycache__
+
+config.yaml
+**.sqlite3
+*media/
+*static/
+
+# Celery Beat
+**celerybeat-schedule.*
+**celerybeat-schedule.db

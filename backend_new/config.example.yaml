@@ -1,0 +1,38 @@
+# Пример конфигурации. Скопируйте в config.yaml и заполните значения.
+# config.yaml НЕ коммитить в репозиторий (добавьте в .gitignore).
+
+debug: true
+secret_key: "CHANGE_ME_TO_LONG_RANDOM_STRING"
+
+# Список хостов, допустимых Django (ALLOWED_HOSTS).
+allowed_hosts:
+  - "*"
+
+csrf_trusted_origins:
+  - http://localhost
+  - http://localhost:3000
+  - http://localhost:8000
+
+# Список разрешённых origin'ов для CORS (только в production).
+cors_allowed_origins:
+  - http://localhost:3000
+
+db:
+  engine: django.db.backends.postgresql_psycopg2
+  name: onlinestore
+  user: onlinestore_user
+  password: "CHANGE_ME"
+  host: localhost
+  port: 5432
+
+# Опционально. Оставьте пустым, чтобы использовать локальное хранилище.
+# aws_s3:
+#   access_key_id: ""
+#   secret_access_key: ""
+#   bucket_name: ""
+#   region_name: us-east-1
+
+# Опционально. Для уведомлений о новых заказах в Telegram.
+# telegram:
+#   token: ""
+#   chat_id: 0
